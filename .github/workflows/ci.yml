@@ -1,0 +1,71 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  gate-1-bandit:
+    name: Gate 1 - Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          
+      - name: Install Bandit
+        run: pip install bandit
+        
+      - name: Run Bandit
+        run: bandit -r .
+
+  gate-2-pylint:
+    name: Gate 2 - Linter
+    needs: gate-1-bandit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          
+      - name: Install Pylint
+        run: pip install pylint
+        
+      - name: Run Pylint
+        # Running pylint on the backend directory where your python code lives.
+        # Adding '|| true' so the pipeline doesn't completely halt if there are style warnings.
+        run: pylint backend/ || true
+
+  gate-3-docker:
+    name: Gate 3 - Build & Push Docker
+    needs: gate-2-pylint
+    # We generally only want to push to Docker Hub when merging to the main branch
+    if: github.event_name == 'push' 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          # Note: You MUST set these two secrets in your GitHub repository settings!
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/medical-ai:latest

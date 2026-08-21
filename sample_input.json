@@ -1,0 +1,21 @@
+{
+    "age": 69,
+    "gender": "Male",
+    "bmi": 29.4,
+    "smoker": "No",
+    "diabetes": 1,
+    "hypertension": 0,
+    "heart_disease": 0,
+    "asthma": 0,
+    "physical_activity_level": "Medium",
+    "daily_steps": 14825,
+    "sleep_hours": 4.4,
+    "stress_level": 8,
+    "doctor_visits_per_year": 1,
+    "hospital_admissions": 0,
+    "medication_count": 4,
+    "insurance_type": "Private",
+    "insurance_coverage_pct": 80,
+    "city_type": "Semi-Urban",
+    "previous_year_cost": 10885
+}

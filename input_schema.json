@@ -1,0 +1,21 @@
+{
+    "age": "int",
+    "gender": "string",
+    "bmi": "float",
+    "smoker": "string",
+    "diabetes": "int",
+    "hypertension": "int",
+    "heart_disease": "int",
+    "asthma": "int",
+    "physical_activity_level": "string",
+    "daily_steps": "int",
+    "sleep_hours": "float",
+    "stress_level": "int",
+    "doctor_visits_per_year": "int",
+    "hospital_admissions": "int",
+    "medication_count": "int",
+    "insurance_type": "string",
+    "insurance_coverage_pct": "float",
+    "city_type": "string",
+    "previous_year_cost": "float"
+}

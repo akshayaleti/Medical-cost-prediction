@@ -1,0 +1,14 @@
+# Backend
+backend/.venv
+backend/__pycache__/
+backend/*.py[cod]
+backend/medical_cost.db
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.DS_Store
+
+# Mac OS
+.DS_Store
